@@ -39,24 +39,26 @@ public class Metodos {
 
     public Queue<ObjCliente> desencolarCliente(Queue<ObjCliente> cola, Queue<ObjCliente> atendidos) {
 
-        // Verifica si la cola está vacía.
+        // Validación sino hay más clientes.
         if (cola.isEmpty()) {
-            System.out.println("No hay clientes.");
-        } else {
-            // Extrae el primer cliente de la cola.
-            ObjCliente cliente = cola.poll();
-
-            // Marca el cliente como atendido.
-            cliente.setAtendido(true);
-
-            // Lo agrega a la cola de atendidos.
-            atendidos.offer(cliente);
-
             System.out.println("-------------------------------------");
-            System.out.println("Atendiendo a: " + cliente.getNombre());
+            System.out.println("No hay clientes para atender.");
             System.out.println("-------------------------------------");
-
+            return cola;
         }
+
+        // Extrae el primer cliente
+        ObjCliente cliente = cola.poll();
+
+        // Marca como atendido
+        cliente.setAtendido(true);
+
+        // Lo pasa a la cola de atendidos
+        atendidos.offer(cliente);
+
+        System.out.println("-------------------------------------");
+        System.out.println("Atendiendo a: " + cliente.getNombre());
+        System.out.println("-------------------------------------");
 
         return cola;
     }
@@ -66,7 +68,7 @@ public class Metodos {
         // Verifica si la cola está vacía.
         if (cola.isEmpty()) {
             System.out.println("-------------------------------------");
-            System.out.println("No hay clientes.");
+            System.out.println("No hay clientes para atender.");
             System.out.println("-------------------------------------");
 
             // Muestra el primer cliente en la cola sin sacarlo.
@@ -80,7 +82,9 @@ public class Metodos {
     public void verCola(Queue<ObjCliente> cola) {
 
         if (cola.isEmpty()) {
+            System.out.println("-------------------------------------");
             System.out.println("Cola vacía.");
+            System.out.println("-------------------------------------");
         } else {
             // Recorre la cola y muestra cada cliente.
             for (ObjCliente c : cola) {
@@ -106,6 +110,7 @@ public class Metodos {
 
         if (cola.isEmpty()) {
             System.out.println("No hay clientes en espera.");
+            System.out.println("-------------------------------------");
         } else {
             for (ObjCliente c : cola) {
                 System.out.println(c);
